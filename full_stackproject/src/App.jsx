@@ -8,8 +8,8 @@ import About from './pages/About'
 import Product from './pages/Product'
 import Contact from './pages/Contact'
 import Cart from './pages/Cart'
-import Placeorder from './pages/PlaceOrder'
-import Navbar from './components/navbar'
+import PlaceOrder from './pages/PlaceOrder'
+import Navbar from './components/Navbar'
 
 const App = () => {
   return (
