@@ -48,22 +48,22 @@ const Orders = ({token}) => {
               <img src={assets.parcel_icon} alt="Parcel Icon" />
               <div>
                 <div>
-                  {order.items.map((item, index) => {
+                  {(order.items || []).map((item, index) => {
                     if(index === order.items.length-1) {
                       return <p key={index}>{item.name} X {item.quantity} <span> {item.size}</span></p>;
                     }
                     return <p key={index}>{item.name} X {item.quantity} <span> {item.size}</span>,</p>;
                   })}
                 </div>
-                <p>{order.address.firstName + " " + order.address.lastName}</p>
+                <p>{(order.address?.firstName || "") + " " + (order.address?.lastName || "")}</p>
                 <div>
-                  <p>{order.address.street}</p>
-                  <p>{order.address.city+","+order.address.state + ", " + order.address.country+ "," + order.address.zipCode}</p>
+                  <p>{order.address?.street}</p>
+                  <p>{[order.address?.city, order.address?.state, order.address?.country, order.address?.zipCode].filter(Boolean).join(", ")}</p>
                 </div>
-                <p>{order.address.phone}</p>
+                <p>{order.address?.phone}</p>
               </div>
               <div>
-                <p>Items : {order.items.length}</p>
+                <p>Items : {order.items?.length || 0}</p>
                 <p>Method: {order.paymentMethod}</p>
                 <p>Payment Status: {order.payment ? "Paid" : "Pending"}</p>
                 <p>Order Date: {new Date(order.date).toLocaleString()}</p>
