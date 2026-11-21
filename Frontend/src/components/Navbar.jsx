@@ -5,7 +5,14 @@ import { ShopContext } from '../context/ShopContext.jsx';
 const Navbar = () => {
     const [visible, setVisible] = useState(false)
 
-    const {setShowSearch, getCartCount} = useContext(ShopContext);
+    const {setShowSearch, getCartCount, navigate,token,setToken,setCartItems} = useContext(ShopContext);
+    const logout = () => {
+        navigate('/login');
+        localStorage.removeItem('token');
+        setToken('');
+        setCartItems({});
+
+    }
   return (
     <div className='flex items-center justify-between py-5 font-medium'>
         <Link to='/'>
@@ -32,14 +39,15 @@ const Navbar = () => {
         <div className='flex items-center gap-6'>
             <img onClick={()=>setShowSearch(true)} src={assets.search_icon} alt='search' className='w-5 cursor-pointer'/>
             <div className='group relative'>
-                <Link to='/login'><img src={assets.profile_icon} alt='profile' className='w-5 cursor-pointer'/></Link>
+                <img onClick={()=> token ? null : navigate('/login')} src={assets.profile_icon} alt='profile' className='w-5 cursor-pointer'/>
+                {token && 
                 <div className='group-hover:block hidden absolute dropdown-menu right-0 pt-4  '>
                     <div className='flex flex-col gap-2 w-36 py-3 px5 bg-slate-100 text-gray-500'>
                         <p className='cursor-pointer hover:text-black'>My Profile</p>
-                        <p className='cursor-pointer hover:text-black'>Order</p>
-                        <p className='cursor-pointer hover:text-black'>Logout</p>
+                        <p onClick={()=>navigate('/orders')} className='cursor-pointer hover:text-black'>Order</p>
+                        <p onClick={logout} className='cursor-pointer hover:text-black'>Logout</p>
                     </div>
-                </div>
+                </div>}
             </div>
             <Link to='/cart' className='relative'>
                 <img src={assets.cart_icon} alt='cart' className='w-5 min-w-5 cursor-pointer'/>

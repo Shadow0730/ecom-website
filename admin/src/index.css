@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+.active {
+  background-color: #ffebf5;
+  border-color: #c586A5; /* Tailwind's bg-gray-200 color */
+
+}
+select,input,textarea {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline-color: #c586A5;
+}

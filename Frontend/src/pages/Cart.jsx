@@ -6,19 +6,22 @@ import { assets } from '../assets/frontend_assets/assets.js';
 import CartTotal from '../components/CartTotal.jsx';
 
 const Cart = () => {
+  
   const {products, cartItems, currency, updateQuantity, navigate} = useContext(ShopContext);
   const[cartData, setCartData] = useState([]);
   useEffect(()=>{
-    const data = [];
-    for (const items in cartItems){
-      for (const item in cartItems[items]){
-        if(cartItems[items][item] > 0){
-          data.push({_id: items, size: item, quantity: cartItems[items][item]});
+    if (products.length > 0){
+      const data = [];
+      for (const items in cartItems){
+        for (const item in cartItems[items]){
+          if(cartItems[items][item] > 0){
+            data.push({_id: items, size: item, quantity: cartItems[items][item]});
+          }
         }
       }
+      setCartData(data);
     }
-    setCartData(data);
-  }, [cartItems])
+  }, [cartItems, products])
 
   return (
     <div className='border-t pt-14'>
