@@ -30,7 +30,7 @@ const verify = () => {
     };
     useEffect(() => {
         verifyPayment();
-    }, []);
+    }, [token]);
   return (
     <div>
       

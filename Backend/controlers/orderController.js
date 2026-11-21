@@ -126,18 +126,12 @@ const placeOrderRazorpay = async (req, res) => {
             currency: "INR",
             receipt: newOrder._id.toString(),
         };
-        await razorpayInstance.orders.create(options, (err, order) => {
-            if (err) {
-                console.log(error);
-                return res.jason({ success: false, message: error });
-            } else {
-                res.json({ success: true, order });
-            }
-        });
+        const order = await razorpayInstance.orders.create(options);
+        res.json({ success: true, order });
     }
     catch(error){
-        console.log( error);
-        res.json({ success: false, message: error.message });
+        console.log(error);
+        res.json({ success: false, message: error.error?.description || error.message });
     }
 
 }

@@ -106,7 +106,9 @@ const placeOrder = () => {
           const razorpayResponse = await axios.post(backendUrl + '/api/order/razorpay', orderData, {headers: { token }});
           if (razorpayResponse.data.success) {
             initPay(razorpayResponse.data.order);
-          } 
+          } else {
+            toast.error(razorpayResponse.data.message);
+          }
           break;
         default:
           break;
